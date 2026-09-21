@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Araz — Data Scientist, indie developer">
+  <title>Araz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+  </div>
+
+  <header class="header">
+    <a href="#top" class="mark">A.</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about" data-section="about"><span>01</span> About</a>
+      <a href="#work" data-section="work"><span>02</span> Apps</a>
+      <a href="#contact" data-section="contact"><span>03</span> Contact</a>
+    </nav>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1 class="hero-title">
+        <span class="line reveal"><span class="word">I build</span></span>
+        <span class="line reveal line-sub">
+          <span class="word">out of</span>
+          <span class="word italic">curiosity</span>
+        </span>
+      </h1>
+
+      <div class="hero-meta reveal">
+        <span>Data Scientist, indie developer</span>
+      </div>
+
+      <div class="hero-foot reveal">
+        <div class="scroll-hint">
+          <span>Scroll</span>
+          <span class="scroll-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Design</span><span>·</span>
+        <span>Development</span><span>·</span>
+        <span>Interfaces</span><span>·</span>
+        <span>Side projects</span><span>·</span>
+        <span>Design</span><span>·</span>
+        <span>Development</span><span>·</span>
+        <span>Interfaces</span><span>·</span>
+        <span>Side projects</span><span>·</span>
+      </div>
+    </div>
+
+    <section class="block" id="about">
+      <div class="block-label reveal">
+        <span class="num">01</span>
+        <span class="label">About</span>
+      </div>
+      <div class="block-content">
+        <p class="lead reveal">
+          I'm a maker who sits somewhere between design and engineering —
+          turning vague ideas into things people actually want to use.
+        </p>
+        <div class="about-cols reveal">
+          <p>
+            I like restraint. White space, sharp type, one accent color,
+            and just enough motion to feel alive. Most of my work lives
+            on the web, but the thinking behind it is always the same:
+            make it clear, make it fast, make it yours.
+          </p>
+          <ul class="tags">
+            <li>Frontend</li>
+            <li>UI Design</li>
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>Branding</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-work" id="work">
+      <div class="block-label reveal">
+        <span class="num">02</span>
+        <span class="label">Apps</span>
+      </div>
+      <div class="block-content">
+        <ul class="projects">
+          <li class="project reveal">
+            <a href="https://apps.apple.com/it/app/ai-photo-to-video-viduzy/id6746566869?l=en-GB" class="project-link" target="_blank" rel="noopener noreferrer">
+              <div class="project-top">
+                <span class="project-num">01</span>
+                <span class="project-year">iOS · App Store</span>
+              </div>
+              <h3>Viduzy</h3>
+              <p>AI photo &amp; text to video — turn selfies and prompts into animated clips with lip sync, templates, and creative effects.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="project reveal project-muted">
+            <div class="project-link">
+              <div class="project-top">
+                <span class="project-num">—</span>
+                <span class="project-year">Soon</span>
+              </div>
+              <h3>More apps on the way</h3>
+              <p>Tree ID, Deco AI, and others — coming to the site soon.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block block-contact" id="contact">
+      <div class="block-label reveal">
+        <span class="num">03</span>
+        <span class="label">Contact</span>
+      </div>
+      <div class="block-content">
+        <h2 class="contact-heading reveal">
+          Let's make<br>something <em>good</em>.
+        </h2>
+        <a href="mailto:hello@example.com" class="contact-email reveal">
+          hello@example.com
+        </a>
+        <ul class="social reveal">
+          <li><a href="#" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="#" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Araz</p>
+    <p class="footer-note">Built with care</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
