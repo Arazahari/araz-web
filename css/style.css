@@ -2,12 +2,13 @@
   --bg: #f4f1eb;
   --bg-deep: #ebe6dc;
   --ink: #121110;
-  --ink-soft: #5c5852;
-  --ink-faint: #9a948b;
+  --ink-soft: #454038;
+  --ink-faint: #7a7268;
   --accent: #e85d04;
   --accent-soft: rgba(232, 93, 4, 0.12);
   --line: rgba(18, 17, 16, 0.1);
   --font-display: "Syne", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --pad: clamp(1.25rem, 4vw, 3rem);
@@ -27,13 +28,16 @@ html {
 }
 
 body {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.65;
   color: var(--ink);
   background: var(--bg);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 a {
@@ -59,7 +63,7 @@ button {
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  opacity: 0.35;
+  opacity: 0.18;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
 
@@ -123,10 +127,11 @@ button {
 
 .nav a {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  opacity: 0.7;
+  opacity: 0.85;
   transition: opacity 0.25s;
 }
 
@@ -182,7 +187,8 @@ button {
   align-items: center;
   gap: 0.75rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--ink-soft);
@@ -363,12 +369,14 @@ button {
 }
 
 .lead {
-  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-family: var(--font-body);
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
   font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
   margin-bottom: 2.5rem;
-  max-width: 28ch;
+  max-width: 36ch;
+  color: var(--ink);
 }
 
 .about-cols {
@@ -379,6 +387,7 @@ button {
 }
 
 .about-cols p {
+  font-size: 1.05rem;
   color: var(--ink-soft);
   max-width: 42ch;
 }
@@ -455,8 +464,9 @@ button {
 
 .project p {
   color: var(--ink-soft);
-  max-width: 40ch;
-  font-size: 0.9375rem;
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .project-arrow {
@@ -507,10 +517,12 @@ button {
 }
 
 .contact-sub {
+  font-family: var(--font-body);
   color: var(--ink-soft);
-  font-size: 1.05rem;
-  line-height: 1.55;
-  max-width: 38ch;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 40ch;
   margin-bottom: 1.5rem;
 }
 
