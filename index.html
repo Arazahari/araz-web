@@ -1,170 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Araz — Data Scientist, indie developer">
-  <title>Araz</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Araz Ahari, AI engineer in Milan</title>
+<meta name="description" content="Araz Ahari is an AI engineer in Milan. See Vidaro Studio, Vyral and AI Note, plus experience, education and skills.">
+<link rel="canonical" href="https://arazahari.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b0c0e">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arazahari.com/">
+<meta property="og:title" content="Araz Ahari, AI engineer in Milan">
+<meta property="og:description" content="Araz Ahari is an AI engineer in Milan. See Vidaro Studio, Vyral and AI Note, plus experience, education and skills.">
+<meta property="og:image" content="https://arazahari.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Big+Shoulders+Display:wght@900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0;margin:0}
+:root{--bar:60px;--ink:#14110e;--paper:#f1ede2}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar);background:#07080a}
+body{color-scheme:light;color:var(--ink);font:500 20px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+h1,h2{font:900 100px/.9 "Big Shoulders Display",Impact,sans-serif;letter-spacing:-.012em;text-wrap:balance}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #000}
+
+header{position:fixed;inset:0 0 auto;z-index:10;height:var(--bar);background:#0b0c0e;color:#fff;display:flex;align-items:center;gap:clamp(2px,1.4vw,18px);padding-inline:max(16px,3vw)}
+header .me{font:900 34px/1 "Big Shoulders Display",Impact,sans-serif;text-decoration:none;margin-right:auto;padding-block:8px}
+header nav{display:flex;gap:clamp(0px,1vw,12px)}
+header nav a,#snd{font-size:17px;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding-inline:10px;border-bottom:3px solid transparent;border-top:3px solid transparent}
+header nav a:hover,#snd:hover{text-decoration:underline;text-underline-offset:5px}header nav a[aria-current=true]{border-bottom-color:#fff}
+#snd{gap:8px}#snd .w{display:none}#snd[aria-pressed=true] .w{display:inline}#snd[aria-pressed=true] .x{display:none}
+
+/* the room: one fixed scene behind the page */
+#room{position:fixed;inset:0 0 auto;height:100lvh;overflow:hidden;z-index:0;background:#07080a}
+#room>*{position:absolute;left:0;top:0}
+#room canvas{width:100%;height:100%;display:block;will-change:transform}
+#scr{transform-origin:0 0;background:var(--l,#f1ede2);will-change:transform}
+#glow{pointer-events:none;transform-origin:50% 50%}
+main{position:relative;z-index:1}
+.scene{height:250svh}.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.on{position:absolute;left:0;top:0;transform-origin:50% 50%;container-type:size}
+.on>div{height:100%;display:flex;flex-direction:column;justify-content:center;padding:3cqh 6cqw}
+.on h1{font-size:min(14cqw,30cqh);line-height:1.03}
+.on h2{font-size:min(14cqw,28cqh);line-height:.93}
+.on p{font-size:max(18px,min(3.1cqw,6.2cqh));font-weight:600;line-height:1.3;margin-top:4cqh}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:4.5cqh}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:6px 24px;background:var(--ink);color:#fff;font-size:19px;font-weight:700;text-decoration:none}
+a.btn:hover{background:#000;text-decoration:underline;text-underline-offset:4px}.btn.no{background:none;color:inherit;box-shadow:inset 0 0 0 3px currentColor}
+#cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;white-space:nowrap;background:#fff;color:var(--ink);padding:0 12px 0 26px;height:60px;border-radius:30px;font-weight:700;text-decoration:none;box-shadow:0 8px 40px #000a}
+#cue span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff}
+#cue svg{animation:drop 1.9s infinite cubic-bezier(.5,0,.4,1)}@keyframes drop{0%{transform:translateY(-24px)}22%,78%{transform:none}100%{transform:translateY(24px)}}#cue span{overflow:hidden}
+
+/* apps: posters that slide over each other */
+.app{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));min-height:480px;overflow:hidden;background:var(--c);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4vw;align-items:center;padding-inline:max(18px,5vw)}
+.app h2{font-size:min(12.5vw,40svh);line-height:.84;padding-bottom:.16em;margin-bottom:2svh}.app.note h2{font-size:min(9.6vw,40svh);white-space:nowrap}
+.shots{display:flex;gap:clamp(12px,1.5vw,24px)}.shots img{display:block;height:min(76svh,43vw);width:auto;border-radius:clamp(16px,1.9vw,28px);box-shadow:0 22px 44px #0004;will-change:transform}
+.shots.ph,.shots .more{display:none}
+.app:nth-child(even){grid-template-columns:auto minmax(0,1fr)}.app:nth-child(even) .shots{order:-1}
+.app.web{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}.app.web .dv img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 26px 54px #0005;will-change:transform}
+#about{position:relative;background:#0b0c0e;color:#fff;padding:clamp(80px,17svh,170px) max(18px,6vw)}
+#about h2{font-size:clamp(46px,7.9vw,132px);line-height:.94;max-width:15em;text-wrap:wrap}
+#about h2 span{opacity:.32;transition:opacity .3s}#about h2 span.lit{opacity:1}
+#about p{font-size:clamp(20px,2vw,28px);max-width:36ch;margin:clamp(40px,7svh,76px) 0 0}
+#about dl{display:flex;flex-wrap:wrap;gap:20px 9vw;margin-top:clamp(48px,10svh,110px)}#about dl div{display:flex;flex-direction:column-reverse}
+#about dd{margin:0;font:900 min(25vw,340px)/.8 "Big Shoulders Display",Impact,sans-serif;letter-spacing:-.02em;color:#ffca3a}#about dl div+div dd{color:#7aa3ff}#about dt{font-size:clamp(20px,2vw,28px);font-weight:600;margin-top:.9em}
+#cv{background:var(--paper);padding:clamp(64px,13svh,130px) max(18px,6vw);display:grid;gap:clamp(56px,11svh,120px)}
+.blk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:26px 4vw}
+.blk h2{font-size:clamp(54px,6.6vw,108px);line-height:.85}.blk ul{list-style:none;padding:0}
+.blk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;padding-block:22px;border-top:3px solid var(--ink)}
+.blk h3{font-size:clamp(23px,2.1vw,31px);line-height:1.15;font-weight:700}.blk li span{font-size:18px;text-align:right}.blk li p{grid-column:1/-1;max-width:58ch}
+.blk:last-child li{grid-template-columns:minmax(0,3fr) minmax(0,5fr);align-items:baseline;padding-block:15px}.blk:last-child li p{grid-column:auto}
+@media(max-width:820px){.blk{grid-template-columns:minmax(0,1fr)}.blk li,.blk:last-child li{grid-template-columns:minmax(0,1fr);gap:6px}.blk li span{text-align:left}}
+@media(max-aspect-ratio:1/1){
+ .on>div{padding-inline:7cqw}.on h1{font-size:min(23cqw,19.5cqh);line-height:.92}.on h2{font-size:min(16cqw,20cqh)}.go{gap:8px}.on .btn{padding-inline:17px}
+ .app,.app:nth-child(even),.app.web{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:22px;align-items:start;padding-top:26px}
+ .app h2,.app.note h2{font-size:min(28vw,20svh);margin-bottom:4px}.app.web h2{font-size:min(16.2vw,20svh);white-space:nowrap}
+ .app .shots,.app:nth-child(even) .shots{order:2;margin-inline:calc(-1*max(18px,5vw));padding:4px max(18px,5vw) 40px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(18px,5vw);scrollbar-width:none;overscroll-behavior-x:contain}
+ .app.web .dv{display:none}.shots.ph{display:flex}.shots .more{display:block}
+ .shots img{height:min(66svh,150vw);height:calc(100svh - 300px);min-height:300px;scroll-snap-align:start;flex:none}}
+@media(max-width:480px){header nav a{font-size:16px;padding-inline:7px}#snd{padding-inline:7px}#snd em{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#snd{min-width:44px;justify-content:center}}
+#snd em{font-style:normal}
+@media(max-height:560px) and (min-aspect-ratio:1/1){.app{min-height:0}.app h2,.app.note h2{font-size:min(10.5vw,34svh)}.on p{font-size:16px;margin-top:2cqh}.on .btn{min-height:44px;font-size:16px;padding-inline:14px}.go{margin-top:3cqh}#cue{height:48px;bottom:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene{height:100svh}*,*::before{animation:none!important;transition:none!important}#about h2 span{opacity:1}}
+</style>
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="ambient" aria-hidden="true">
-    <div class="orb orb-a"></div>
-    <div class="orb orb-b"></div>
-  </div>
+<header><a class="me" href="#top">Araz</a><nav aria-label="Main"><a href="#apps">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button type="button" id="snd" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 9.500v5h4l5 4v-13l-5 4z" fill="currentColor" stroke-linejoin="round"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/><path class="w" d="M15.500 9q2.500 3 0 6M18.500 6.500q5 5.500 0 11"/></svg><em>Sound off</em></button></header>
+<div id="room" aria-hidden="true"><canvas id="wall"></canvas><div id="scr"></div><canvas id="mid"></canvas><canvas id="front"></canvas></div>
+<main>
+<section class="scene" id="top"><div class="pin"><div class="on"><div><h1>I turn curiosity into AI products</h1><p>I'm Araz Ahari, an AI engineer in Milan.</p></div></div>
+  <a id="cue" href="#apps">Scroll to see my work<span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v15M4 11l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></span></a></div></section>
+<div id="apps">
+  <section class="app web" style="--c:#7aa3ff"><div class="tx"><h2>Vidaro Studio</h2><a class="btn" href="https://vidarostudio.com/" target="_blank" rel="noopener noreferrer">Open Vidaro Studio</a></div><div class="dv"><img src="shots/vidaro.webp" width="1470" height="882" alt="The Vidaro Studio website"></div><div class="shots ph" tabindex="0" role="group" aria-label="Vidaro Studio screenshots"><img src="shots/vidaro-1.webp" width="598" height="1300" alt="Vidaro Studio screenshot 1"><img src="shots/vidaro-2.webp" width="598" height="1300" alt="Vidaro Studio screenshot 2"><img src="shots/vidaro-3.webp" width="598" height="1300" alt="Vidaro Studio screenshot 3"></div></section>
+  <section class="app" style="--c:#f4573d"><div class="tx"><h2>Vyral</h2><a class="btn" href="https://apps.apple.com/it/app/ai-image-to-video-vyral/id6752216817?l=en-GB" target="_blank" rel="noopener noreferrer">Get it on the App Store</a></div><div class="shots" tabindex="0" role="group" aria-label="Vyral screenshots"><img src="shots/vyral-1.webp" width="598" height="1300" alt="Vyral screenshot 1"><img src="shots/vyral-2.webp" width="598" height="1300" alt="Vyral screenshot 2"><img src="shots/vyral-3.webp" width="598" height="1300" alt="Vyral screenshot 3"><img class="more" src="shots/vyral-4.webp" width="598" height="1300" alt="Vyral screenshot 4"><img class="more" src="shots/vyral-5.webp" width="598" height="1300" alt="Vyral screenshot 5"></div></section>
+  <section class="app note" style="--c:#6cc474"><div class="tx"><h2>AI Note</h2><a class="btn" href="https://apps.apple.com/it/app/transcribe-voice-to-text-ai/id6752216736?l=en-GB" target="_blank" rel="noopener noreferrer">Get it on the App Store</a></div><div class="shots" tabindex="0" role="group" aria-label="AI Note screenshots"><img src="shots/note-1.webp" width="598" height="1300" alt="AI Note screenshot 1"><img src="shots/note-2.webp" width="598" height="1300" alt="AI Note screenshot 2"><img src="shots/note-3.webp" width="598" height="1300" alt="AI Note screenshot 3"><img class="more" src="shots/note-4.webp" width="598" height="1300" alt="AI Note screenshot 4"><img class="more" src="shots/note-5.webp" width="598" height="1300" alt="AI Note screenshot 5"></div></section>
+</div>
+<section id="about" aria-label="About"><h2>I build products with language models, test them properly, and run them for real people.</h2>
+  <dl><div><dt>apps shipped</dt><dd>14</dd></div><div><dt>downloads</dt><dd>86K+</dd></div></dl>
+  <p>I'm also interested in politics, social science, history, finance, and weird things to know.</p></section>
+<section id="cv">
+  <div class="blk"><h2>Experience</h2><ul>
+    <li><h3>AI Product Engineer</h3><span>Freelance, Milan<br>April 2025 to now</span><p>I design, build and ship AI apps from start to finish. That includes a note taker, a plant identifier, and a pipeline that writes and schedules social posts by itself.</p></li>
+    <li><h3>Data Analyst Intern</h3><span>RentRadar, Vancouver (remote)<br>March to May 2025</span><p>I built models that estimate rent and score tenants, using Python and PostgreSQL.</p></li></ul></div>
+  <div class="blk"><h2>Education</h2><ul>
+    <li><h3>M.Sc. Data Science for Economics</h3><span>University of Milan<br>2022 to 2025</span><p>Thesis: Who Buys FinTech Companies? A Machine Learning Analysis of Financial and Corporate Acquirers in Europe.</p></li>
+    <li><h3>B.Sc. Economics</h3><span>Islamic Azad University of Tehran<br>2018 to 2022</span></li></ul></div>
+  <div class="blk"><h2>Skills</h2><ul>
+    <li><h3>AI</h3><p>Claude and OpenAI APIs, agents, tool use, MCP servers, evals, prompt engineering</p></li>
+    <li><h3>Data</h3><p>Python, PyTorch, Scikit-learn, Pandas, NumPy, R</p></li>
+    <li><h3>Backend</h3><p>AWS, REST APIs, PostgreSQL, MongoDB, Redis, BullMQ, Linux, Stripe</p></li>
+    <li><h3>Web and mobile</h3><p>Next.js, Swift, SwiftUI, Firebase, RevenueCat, SEO, Google Analytics</p></li>
+    <li><h3>Languages</h3><p>English, Italian, Turkish, Azerbaijani, Persian</p></li></ul></div>
+</section>
+<section class="scene" id="contact"><div class="pin"><div class="on"><div><h2>Have an idea? Write to me</h2><p>araz.a.ahari@gmail.com</p><div class="go"><a class="btn" href="mailto:araz.a.ahari@gmail.com">Email me</a><a class="btn" href="https://github.com/Arazahari" target="_blank" rel="noopener noreferrer">GitHub</a><a class="btn" href="https://www.linkedin.com/in/arazaahari/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="https://x.com/ahari_araz" target="_blank" rel="noopener noreferrer">X</a></div></div></div></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+{const h=document.querySelector('#about h2');h.innerHTML=h.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ')}
+const words=all('#about h2 span');
 
-  <header class="header">
-    <a href="#top" class="mark">A.</a>
-    <nav class="nav" aria-label="Main">
-      <a href="#about" data-section="about"><span>01</span> About</a>
-      <a href="#work" data-section="work"><span>02</span> Apps</a>
-      <a href="#contact" data-section="contact"><span>03</span> Contact</a>
-    </nav>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-    </button>
-  </header>
+/* scene */
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),css=(c,a=1)=>`rgba(${c.map(v=>v|0).join()},${a})`,mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),lerp=(a,b,t)=>a+(b-a)*t,cl=v=>Math.max(0,Math.min(1,v));
+const wall=$('wall'),wg=wall.getContext('2d'),mid=$('mid'),front=$('front'),scr=$('scr'),[hero,cont]=all('.on'),PAPER=rgb('#f1ede2'),SUN=rgb('#ffca3a');
+let W=0,H=0,HS=0,D=1,L=PAPER,box={},people=[],brick,seed=11,hype=.8,t=0,mode='',px=0,tx=0,cheered=false;
+const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,P=f=>{const p=new Path2D();f(p);return p};
+const BODY=[P(p=>{p.moveTo(-2.1,8);p.bezierCurveTo(-2.15,3,-1.9,2.15,-1.05,1.75);p.bezierCurveTo(-.5,1.5,-.44,1.25,-.42,.5);p.lineTo(.42,.5);p.bezierCurveTo(.44,1.25,.5,1.5,1.05,1.75);p.bezierCurveTo(1.9,2.15,2.15,3,2.1,8);p.closePath()}),
+ P(p=>{p.moveTo(-2.3,8);p.bezierCurveTo(-2.4,2.9,-2,2,-1.1,1.5);p.quadraticCurveTo(0,.95,1.1,1.5);p.bezierCurveTo(2,2,2.4,2.9,2.3,8);p.closePath()})];
+const skull=p=>{p.moveTo(.72,-.1);p.bezierCurveTo(.72,-1.2,-.72,-1.2,-.72,-.1);p.bezierCurveTo(-.72,.5,-.48,.98,0,1);p.bezierCurveTo(.48,.98,.72,.5,.72,-.1);p.closePath();p.moveTo(-.62,-.08);p.bezierCurveTo(-.95,-.22,-.92,.4,-.6,.36);p.closePath();p.moveTo(.6,.36);p.bezierCurveTo(.92,.4,.95,-.22,.62,-.08);p.closePath()};
+const HEAD=[P(skull),
+ P(p=>{p.moveTo(-1.15,1.9);p.bezierCurveTo(-1.25,.4,-1.02,-1.18,.06,-1.3);p.bezierCurveTo(1.05,-1.15,1.25,.4,1.15,1.9);p.closePath()}),
+ P(p=>{skull(p);p.moveTo(.82,-.12);p.bezierCurveTo(.86,-1.3,-.86,-1.3,-.82,-.12);p.closePath();p.moveTo(.5,-.06);p.quadraticCurveTo(1.1,-.04,1.5,-.12);p.quadraticCurveTo(1.2,-.4,.5,-.42);p.closePath()}),
+ P(p=>{skull(p);p.moveTo(.84,.06);p.bezierCurveTo(.95,-1.55,-.95,-1.55,-.84,.06);p.quadraticCurveTo(0,.2,.84,.06);p.closePath()}),
+ P(p=>{for(let i=0;i<13;i++){const a=i/13*Math.PI*2,r=i%2?.36:.42,x=Math.cos(a)*.74,y=-.22+Math.sin(a)*.78;p.moveTo(x+r,y);p.arc(x,y,r,0,7)}p.moveTo(.85,-.2);p.arc(0,-.2,.85,0,7)}),
+ P(p=>{p.moveTo(-.86,2.1);p.bezierCurveTo(-1,.7,-1.05,-1.08,0,-1.12);p.bezierCurveTo(1.05,-1.08,1,.7,.86,2.1);p.quadraticCurveTo(.45,2.4,.1,2.15);p.quadraticCurveTo(-.4,2.45,-.86,2.1);p.closePath()}),
+ P(p=>{skull(p);p.moveTo(.36,-1.12);p.arc(0,-1.14,.38,7,0,true);p.closePath();p.moveTo(.76,-.05);p.bezierCurveTo(.8,-1.2,-.8,-1.2,-.76,-.05);p.closePath()})];
+const ROWS=[[.785,.0215,.26],[.822,.029,.15],[.878,.04,.07],[.99,.078,.015]];
+function cast(){seed=23;people=[];ROWS.forEach(([y,s,h],r)=>{const u=HS*s,gap=u*(r===3?4.6:3.1),n=Math.ceil((W+u*8)/gap);for(let i=0;i<=n;i++){const x=-u*4+i*gap+(rnd()-.5)*u*1.5,side=Math.abs(x/W-.5)>.4;people.push({r,x,y:HS*y+(rnd()-.5)*u*1.3+(r===3&&!side?u*.7:0),u:u*(.9+rnd()*.2),h,k:[0,1,2,3,4,5,0,0,6,2,5][rnd()*11|0],ph:rnd()*.16,am:.5+rnd()*.8,lean:(rnd()-.5)*.09,side:rnd()<.5?-1:1,two:rnd()<.35,th:.1+rnd()*(r===3?2.2:1.05),phone:r<3&&side&&rnd()<.35,open:rnd()<.55,up:0})}})}
+function limb(g,p,s,lift,sway,fill,rim){const a=[s*1.5,2.7],e=[s*(2+sway*.3),2.6-lift*1.8],h=[s*(1.65+sway),2.7-lift*4.7];g.lineCap=g.lineJoin='round';
+ for(const [c,dy] of [[rim,0],[fill,.09]]){g.strokeStyle=c;g.lineWidth=.86;g.beginPath();g.moveTo(a[0],a[1]+dy);g.lineTo(e[0],e[1]+dy);g.stroke();g.lineWidth=.62;g.beginPath();g.moveTo(e[0],e[1]+dy);g.lineTo(h[0],h[1]+dy);g.stroke();g.lineWidth=.66;g.beginPath();g.moveTo(h[0],h[1]+dy-.1);g.lineTo(h[0]-s*.04,h[1]-.36+dy);g.stroke();
+  if(p.open&&!p.phone){g.lineWidth=.17;for(let i=0;i<4;i++){g.beginPath();g.moveTo(h[0]-.23+i*.155,h[1]-.45+dy);g.lineTo(h[0]-.33+i*.22,h[1]-1.1+Math.abs(i-1.6)*.12+dy);g.stroke()}g.lineWidth=.2;g.beginPath();g.moveTo(h[0]-s*.22,h[1]-.1+dy);g.lineTo(h[0]-s*.6,h[1]-.52+dy);g.stroke()}}
+ if(p.phone){g.fillStyle='#050607';g.fillRect(h[0]-.46,h[1]-1.7,.92,1.55);g.fillStyle=css(L,.92);g.fillRect(h[0]-.39,h[1]-1.6,.78,1.33)}}
+function draw(now){const T=on?ac.currentTime-t0:now/1000,bt=T/SP;
+ for(const [cv,rows,q] of [[mid,[0,1,2],D],[front,[3],D*.45]]){const g=cv.getContext('2d');g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);
+  if(cv===mid){const z=g.createLinearGradient(0,HS*.7,0,HS*1.02);z.addColorStop(0,css(L,0));z.addColorStop(.35,css(L,.3));z.addColorStop(1,css(L,0));g.fillStyle=z;g.fillRect(0,HS*.68,W,HS*.4)}
+  let row=-1;for(const p of people){if(!rows.includes(p.r))continue;
+   if(p.r!==row){row=p.r;if(row===1||row===2){const z=g.createLinearGradient(0,HS*.74,0,HS*.95);z.addColorStop(0,css(L,0));z.addColorStop(.5,css(L,.055));z.addColorStop(1,css(L,0));g.fillStyle=z;g.fillRect(0,HS*.72,W,HS*.25)}}
+   const want=p.phone?1:hype>p.th?1:0;p.up+=still?want-p.up:(want-p.up)*(want>p.up?.13:.05);
+   const beat=still?0:Math.abs(Math.sin((bt+p.ph)*Math.PI)),bob=(1-beat)*.16*p.am*(1+Math.min(1.4,hype)*1.4);
+   const cen=1-Math.min(1,Math.abs(p.x/W-.5)*1.5),fill=css(mix([4,5,7],L,p.h)),rim=css(mix(mix([4,5,7],L,p.h),L,[.6,.66,.6,.3][p.r]*(.35+.65*cen)));
+   g.save();g.translate(p.x-px*[3,6,11,26][p.r],p.y);g.scale(p.u,p.u);g.rotate(p.lean);g.translate(0,bob);
+   if(p.up>.04){const sw=still?0:Math.sin((bt*.5+p.ph)*Math.PI*2)*.3,li=p.up*(p.phone?.9:1-.12*beat);limb(g,p,p.side,li,p.phone?0:sw,fill,rim);if(p.two&&!p.phone)limb(g,p,-p.side,li*.93,sw,fill,rim)}
+   const b=BODY[p.k===1?1:0];g.fillStyle=rim;g.fill(b);g.translate(0,.09);g.fillStyle=fill;g.fill(b);g.translate(0,-.09+bob*.7);g.fillStyle=rim;g.fill(HEAD[p.k]);g.translate(0,.085);g.fillStyle=fill;g.fill(HEAD[p.k]);g.restore()}}}
+/* the wall: worn painted brick, speakers either side */
+function build(){brick=document.createElement('canvas');brick.width=wall.width;brick.height=wall.height;const b=brick.getContext('2d');b.scale(D,D);seed=5;b.fillStyle='#57534e';b.fillRect(0,0,W,H);
+ const bw=Math.max(26,HS*.046),bh=bw*.36;for(let y=0,r=0;y<H;y+=bh,r++)for(let x=-(r%2)*bw/2-bw;x<W+bw;x+=bw){const v=112+rnd()*34+Math.sin(x*.006+y*.004)*14+(rnd()<.05?-34:0),jx=rnd()*.8;b.fillStyle=`rgb(${v*1.03|0},${v*.97|0},${v*.9|0})`;b.fillRect(x+.8+jx,y+.9,bw-1.9,bh-1.7);b.fillStyle='#ffffff16';b.fillRect(x+.8+jx,y+.9,bw-1.9,1);b.fillStyle='#00000026';b.fillRect(x+.8+jx,y+bh-2,bw-1.9,1.2)}
+ for(let i=0;i<26;i++){const x=rnd()*W,y=rnd()*H*.7,R=HS*(.06+rnd()*.24),q=b.createRadialGradient(x,y,0,x,y,R),d=rnd()<.6;q.addColorStop(0,d?'#0000003d':'#ffffff17');q.addColorStop(1,d?'#0000':'#fff0');b.fillStyle=q;b.fillRect(x-R,y-R,R*2,R*2)}
+ for(let i=0;i<W*H/900;i++){b.fillStyle=rnd()<.5?'#00000022':'#ffffff14';b.fillRect(rnd()*W,rnd()*H,1.6,1.6)}
+ const gap=box.x;if(gap>90)for(const sd of [0,1]){const w=Math.min(gap*.8,HS*.2),x=sd?W-gap*.5-w/2+gap*.08:gap*.5-w/2-gap*.08;[[.3,.2,.34],[.505,.32,.43]].forEach(([y0,h0,k])=>{const y=HS*y0,h=HS*h0;b.fillStyle='#0008';b.fillRect(x-6,y-4,w+12,h+10);const q=b.createLinearGradient(sd?x+w:x,0,sd?x:x+w,0);q.addColorStop(0,'#0c0d0e');q.addColorStop(1,'#26282a');b.fillStyle=q;b.fillRect(x,y,w,h);b.fillStyle='#8d8a84';b.fillRect(sd?x:x+w-1.5,y,1.5,h);b.fillRect(x,y,w,1.2);const R=Math.min(w*k,h*.42),cy=y+h/2;for(const [s,c0,c1] of [[1,'#3c3f41','#0b0c0d'],[.9,'#08090a','#1c1e20'],[.62,'#1d1f21','#0a0b0c'],[.3,'#3a3d3f','#121314']]){const z=b.createLinearGradient(sd?x:x+w,cy-R,sd?x+w:x,cy+R);z.addColorStop(0,c0);z.addColorStop(1,c1);b.fillStyle=z;b.beginPath();b.arc(x+w/2,cy,R*s,0,7);b.fill()}})}
+ light()}
+function light(){wg.setTransform(1,0,0,1,0,0);wg.globalCompositeOperation='source-over';wg.drawImage(brick,0,0);wg.setTransform(D,0,0,D,0,0);wg.globalCompositeOperation='multiply';const cx=box.x+box.w/2,cy=box.y+box.h/2;wg.save();wg.translate(cx,cy);wg.scale(1,box.h/box.w*1.2);const R=Math.max(W*.78,H*.95),q=wg.createRadialGradient(0,0,box.w*.4,0,0,R),dk=[8,10,14];q.addColorStop(0,css(mix(dk,L,.95)));q.addColorStop(.16,css(mix(dk,L,.6)));q.addColorStop(.42,css(mix(dk,L,.2)));q.addColorStop(1,css(mix(dk,L,.02)));wg.fillStyle=q;wg.fillRect(-W*3,-H*4,W*6,H*8);wg.restore();wg.globalCompositeOperation='source-over'}
 
-  <main id="top">
-    <section class="hero">
-      <h1 class="hero-title">
-        <span class="line reveal"><span class="word">I build</span></span>
-        <span class="line reveal line-sub">
-          <span class="word">out of</span>
-          <span class="word italic">curiosity</span>
-        </span>
-      </h1>
+/* scroll drives the camera */
+const sec={top:$('top'),con:$('contact')};
+function camera(){const y=scrollY,th=sec.top.offsetHeight,c=sec.con.offsetTop,far=y>(th+c)/2,m=far?'c':'h';
+ const a=cl(y/(th-HS||1)),b=cl((y-c)/((sec.con.offsetHeight-HS)*.86||1));t=still?0:far?1-b:a;
+ if(m!==mode){mode=m;L=far?SUN:PAPER;scr.style.setProperty('--l',css(L));light()}
+ if(far&&b>.3){if(!cheered){cheered=true;hype=1.7;roar()}hype=Math.max(hype,.8)}else if(!far||b<.05)cheered=false;
+ const e=t*t*(3-2*t),x0=lerp(box.x,-2,e),y0=lerp(box.y,-2,e),w=lerp(box.w,W+4,e),h=lerp(box.h,H+4,e),bx=box.x+box.w/2,by=box.y+box.h/2,cx=lerp(bx,W/2,e),cy=lerp(by,(HS+60)/2,e),k=lerp(1,Math.min(W*.985/box.w,(HS-70)/box.h),e),s=lerp(1,1.75,e);
+ scr.style.transform=`translate(${x0}px,${y0}px) scale(${w/100},${h/100})`;scr.style.boxShadow=`0 0 ${9}px 1px ${css(L,.35*(1-e))}`;
+ for(const o of [hero,cont])o.style.transform=`translate(${cx-box.w/2}px,${cy-box.h/2}px) scale(${k})`;
+ wall.style.transformOrigin=`${bx}px ${by}px`;wall.style.transform=`translate(${cx-bx}px,${cy-by}px) scale(${s})`;
+ mid.style.transformOrigin=front.style.transformOrigin=`50% ${HS}px`;mid.style.transform=`translateY(${e*HS*.42}px) scale(${1+e*.5})`;front.style.transform=`translateY(${e*HS*.7}px) scale(${1+e*1.1})`;
+ const q=$('cue');q.style.opacity=still?1:cl(1-a*7);q.style.visibility=!still&&a>.16?'hidden':'visible';
+ if(!still&&W>H)all('.app img').forEach((v,i)=>{const r=v.closest('.app').getBoundingClientRect();if(r.top>H||r.bottom<0)return;const p=cl((r.top-60)/H),k=[...v.parentNode.children].indexOf(v);v.style.transform=`translateY(${p*(14+k*16)}%)`});else if(W<H)all('.app img').forEach(v=>v.style.transform='')
+ if(!still)words.forEach(v=>v.classList.toggle('lit',v.getBoundingClientRect().top<HS*.72));
+ let cur='';for(const id of ['apps','about','contact'])if($(id).getBoundingClientRect().top<HS*.5)cur=id;all('header nav a').forEach(v=>v.setAttribute('aria-current',v.hash==='#'+cur))}
 
-      <div class="hero-meta reveal">
-        <span>Data Scientist, indie developer</span>
-      </div>
-    </section>
+/* sound: original drum loop and a roar */
+const BPM=88,SP=60/BPM;let ac,nb,on=false,nextT=0,stepN=0,t0=0;
+const audio=()=>{ac??=new AudioContext();ac.resume();if(!nb){nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}};
+function tone(t,f,f2,len,v,type='sine'){const o=ac.createOscillator(),a=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+len*.6);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+len)}
+function hiss(t,len,v,fr,type='highpass',att=.001){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain();s.buffer=nb;s.loop=true;f.type=type;f.frequency.value=fr;a.gain.setValueAtTime(.001,t);a.gain.exponentialRampToValueAtTime(v,t+att);a.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(f).connect(a).connect(ac.destination);s.start(t,Math.random());s.stop(t+len)}
+function roar(){if(!on)return;const t=ac.currentTime;hiss(t,2.6,.2,900,'bandpass',.3);hiss(t+.1,2.2,.12,1900,'bandpass',.4)}
+setInterval(()=>{while(on&&nextT<ac.currentTime+.14){const k=stepN%16,t=nextT+(k%2?.018:0);if([0,3,10].includes(k))tone(t,130,42,.3,.45);if(k===4||k===12){hiss(t,.18,.18,1500);tone(t,220,150,.1,.14,'triangle')}if(k%2===0)hiss(t,.045,.05,7500);const b=[55,0,0,55,0,0,65.4,0,0,0,49,0,0,49,0,0][k];if(b)tone(t,b,b*.98,.34,.22,'triangle');nextT+=SP/4;stepN++}},45);
+document.addEventListener('visibilitychange',()=>{if(ac&&on){if(document.hidden)ac.suspend();else ac.resume()}});
+$('snd').onclick=()=>{on=!on;if(on){audio();nextT=t0=ac.currentTime+.06;stepN=0;hype=Math.max(hype,1);roar()}$('snd').setAttribute('aria-pressed',on);$('snd').querySelector('em').textContent=on?'Sound on':'Sound off'};
 
-    <section class="block" id="about">
-      <div class="block-label reveal">
-        <span class="num">01</span>
-        <span class="label">About</span>
-      </div>
-      <div class="block-content">
-        <p class="lead reveal">
-          I'm interested in creating things, politics, social science, history,
-          finance, and weird things to know.
-        </p>
-        <div class="about-cols reveal">
-          <p>
-            I interrogate data until it tells me something useful, then I trap
-            that insight inside an iPhone app. Python for the thinking part,
-            Swift for the shipping part, and mild panic before every App Store
-            release.
-          </p>
-          <ul class="tags">
-            <li>Data Science</li>
-            <li>iOS</li>
-            <li>Swift</li>
-            <li>Python</li>
-            <li>AI Apps</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="block block-work" id="work">
-      <div class="block-label reveal">
-        <span class="num">02</span>
-        <span class="label">Apps</span>
-      </div>
-      <div class="block-content">
-        <ul class="projects">
-          <li class="project reveal">
-            <a href="https://apps.apple.com/it/app/ai-photo-to-video-viduzy/id6746566869?l=en-GB" class="project-link" target="_blank" rel="noopener noreferrer">
-              <div class="project-top">
-                <span class="project-num">01</span>
-                <span class="project-year">iOS · App Store</span>
-              </div>
-              <h3>Viduzy</h3>
-              <p>AI photo &amp; text to video — turn selfies and prompts into animated clips with lip sync, templates, and creative effects.</p>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li class="project reveal">
-            <a href="https://apps.apple.com/it/app/tree-id-identify-diagnose/id6744023009?l=en-GB" class="project-link" target="_blank" rel="noopener noreferrer">
-              <div class="project-top">
-                <span class="project-num">02</span>
-                <span class="project-year">iOS · App Store</span>
-              </div>
-              <h3>Tree ID</h3>
-              <p>Identify &amp; diagnose — snap a leaf to recognize trees and plants, get disease diagnosis, and personalized care tips.</p>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li class="project reveal">
-            <a href="https://apps.apple.com/it/app/ai-image-to-video-vyral/id6752216817?l=en-GB" class="project-link" target="_blank" rel="noopener noreferrer">
-              <div class="project-top">
-                <span class="project-num">03</span>
-                <span class="project-year">iOS · App Store</span>
-              </div>
-              <h3>Vyral</h3>
-              <p>AI image to video — turn photos and prompts into cinematic clips with motion effects, dance animations, and stylized filters.</p>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li class="project reveal project-muted">
-            <div class="project-link">
-              <div class="project-top">
-                <span class="project-num">04</span>
-                <span class="project-year">Web · Coming soon</span>
-              </div>
-              <h3>viduzy.com</h3>
-              <p>The Viduzy web app — create AI videos from your browser. Coming soon.</p>
-            </div>
-          </li>
-          <li class="project reveal project-muted">
-            <div class="project-link">
-              <div class="project-top">
-                <span class="project-num">—</span>
-                <span class="project-year">Soon</span>
-              </div>
-              <h3>More</h3>
-              <p>Deco AI and others — coming to the site soon.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="block block-contact" id="contact">
-      <div class="block-label reveal">
-        <span class="num">03</span>
-        <span class="label">Contact</span>
-      </div>
-      <div class="block-content">
-        <h2 class="contact-heading reveal">
-          Hit me up if you think I could help —<br>
-          or if you've got something <em>interesting</em> in mind.
-        </h2>
-        <p class="contact-sub reveal">Either way, I'd love to hear from you.</p>
-        <a href="mailto:asgharieharaz@gmail.com" class="contact-email reveal">
-          Send an email
-        </a>
-        <ul class="social reveal">
-          <li><a href="https://github.com/Arazahari" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/arazaahari/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://x.com/ahari_araz" target="_blank" rel="noopener noreferrer">X/Twitter</a></li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <p>© <span id="year"></span> Araz</p>
-    <p class="footer-note">Built with care</p>
-  </footer>
-
-  <script src="js/main.js"></script>
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!still)tx=e.clientX/innerWidth*2-1});
+let last=0,sy=-1;function loop(n){requestAnimationFrame(loop);if(document.hidden||n-last<15)return;last=n;px+=(tx-px)*.05;hype=Math.max(0,hype-.006);if(scrollY!==sy){sy=scrollY;camera()}
+ const y=scrollY,seen=y<sec.top.offsetHeight||y>sec.con.offsetTop-H;if(seen&&t<.93)draw(n)}
+function size(){const w=$('room').clientWidth,h=$('room').clientHeight,hs=document.querySelector('.pin').clientHeight;if(!w||w===W&&h===H&&hs===HS)return;W=w;H=h;HS=hs;D=Math.min(devicePixelRatio||1,1.5);
+ for(const c of [wall,mid]){c.width=W*D;c.height=H*D}front.width=W*D*.45;front.height=H*D*.45;
+ const tall=W<H,bw=tall?W*.93:Math.min(W*.86,HS*1.3),top=60+HS*(tall?.045:.035),bh=tall?HS*.57:Math.min(bw*.53,HS*.745-top);box={x:(W-bw)/2,y:top,w:bw,h:bh};
+ scr.style.width=scr.style.height='100px';for(const o of [hero,cont]){o.style.width=bw+'px';o.style.height=bh+'px'}cast();mode='';build();camera();draw(0)}
+function start(d){size();new ResizeObserver(size).observe($('room'));if(d?.y)scrollTo({top:d.y,behavior:'instant'});if(still)addEventListener('scroll',()=>{camera();draw(0)},{passive:true});else requestAnimationFrame(loop);window.claude?.hot?.snapshot(()=>({y:scrollY}))}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
 </body>
 </html>
